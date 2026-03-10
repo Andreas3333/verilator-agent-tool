@@ -1,0 +1,8 @@
+[project]
+name = "verilator-agent-tool"
+version = "0.1.0"
+requires-python = ">=3.13.3"
+dependencies = [
+    "ddgs>=9.11.2",
+    "smolagents[gradio,transformers,transofrmers]>=1.24.0",
+]

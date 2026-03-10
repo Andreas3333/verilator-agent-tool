@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+PY_PROG=$(which python)
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+
+if [ -z "$VIRTUAL_ENV" ] || [[ "$VIRTUAL_ENV" != "$SCRIPT_DIR"* ]]; then
+    echo 'Please create and source a venv for verilator-agent-tool. Run: "python -m venv .venv && source .venv/bin/activate"'
+    echo "Exiting..."
+    exit 1
+fi
+
+$PY_PROG -m main $@

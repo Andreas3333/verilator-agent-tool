@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+PY_PROG=$(which python3)
+SIM_AGENT_TOOL_DIR="$(pwd)"
+
+if [ -z "$PY_PROG" ]; then
+    echo 'No python program found'
+    echo "Exiting..."
+    exit 1
+elif [ 'verilator-agent-tool' != "$(basename "${SIM_AGENT_TOOL_DIR}")" ]; then
+    echo 'Make sure to be in the correct directory to run sim-agent (verilator-agent-tool)'
+    echo "Exiting..."
+    exit 1
+fi
+
+$PY_PROG -m venv verilator-agent-tool
+source verilator-agent-tool/bin/activate
+verilator-agent-tool/bin/python -m pip install -r requirements.txt
+
+export PATH="${SIM_AGENT_TOOL_DIR}:$PATH"
